@@ -1,44 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { analyzeLine, type WorkloadLine } from "./engine";
-import type { Model } from "../data/model";
-
-const mk = (
-  id: string,
-  tier: 1 | 2 | 3,
-  inP: number,
-  outP: number,
-  cache: number | null,
-  batch: number | null,
-): Model => ({
-  id,
-  provider: "test",
-  name: id,
-  tier,
-  inputPer1M: inP,
-  outputPer1M: outP,
-  cacheReadPer1M: cache,
-  batchDiscount: batch,
-  source: "test",
-  checkedOn: "2026-12-17",
-});
-
-const MODELS = [
-  mk("big", 3, 10, 30, 1, 0.5),
-  mk("mid", 2, 2, 6, 0.2, 0.5),
-  mk("small", 1, 0.2, 0.6, 0.02, 0.5),
-];
-
-const base: WorkloadLine = {
-  id: "a",
-  modelId: "big",
-  requestsPerMonth: 100_000,
-  inputTokens: 1000,
-  outputTokens: 200,
-  task: "chat",
-  quality: "good_enough",
-  repeatedPrefixShare: 0,
-  batchableShare: 0,
-};
+import { analyzeLine, rankOptions } from "./engine";
+import { TEST_MODELS as MODELS, baseLine as base } from "./testFixtures";
 
 describe("cost engine", () => {
   it("computes current cost from per-token prices", () => {
@@ -72,6 +34,29 @@ describe("cost engine", () => {
 
   it("skips routing when the line was already downgraded", () => {
     expect(analyzeLine(base, MODELS).levers.routing).toBe(0);
+  });
+
+  it("never routes traffic to a small model when quality must stay frontier", () => {
+    const r = analyzeLine({ ...base, quality: "frontier" }, MODELS);
+    expect(r.levers.routing).toBe(0);
+  });
+
+  it("lets a small model handle classification at good enough quality", () => {
+    const r = analyzeLine({ ...base, task: "classification" }, MODELS);
+    expect(r.recommendedModelId).toBe("small");
+  });
+
+  it("keeps agentic work on the flagship at good enough quality", () => {
+    const r = analyzeLine({ ...base, task: "agentic" }, MODELS);
+    expect(r.recommendedModelId).toBe("big");
+  });
+
+  it("ranks options by cost with the recommended model first", () => {
+    const options = rankOptions(base, MODELS);
+    expect(options[0].modelId).toBe(analyzeLine(base, MODELS).recommendedModelId);
+    for (let i = 1; i < options.length; i++) {
+      expect(options[i].finalCost).toBeGreaterThanOrEqual(options[i - 1].finalCost);
+    }
   });
 
   it("never reports negative savings", () => {
