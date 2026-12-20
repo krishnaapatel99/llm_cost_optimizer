@@ -31,3 +31,7 @@ export function createRateLimiter(max: number, windowMs: number) {
       },
     };
   }
+
+  export function windowStart(nowMs: number, windowMs: number): number {
+    return Math.floor(nowMs / windowMs) * windowMs;
+  }

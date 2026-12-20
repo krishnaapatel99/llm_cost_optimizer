@@ -13,8 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LLM Cost Optimizer",
-  description: "Optimize the cost of your LLM usage",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
+  title: "LLM Cost Optimizer: find out how much you overpay for LLM APIs",
+  description:
+    "Describe your LLM workload and get an instant cost breakdown, cheaper models that still fit, and the pricing levers you are missing. Free, no login.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

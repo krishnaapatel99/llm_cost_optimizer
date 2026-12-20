@@ -96,7 +96,7 @@ export const MODELS: Model[] = [
     provider: "Google",
     name: "Gemini 4 Carbon",
     tier: 3,
-    inputPer1M: 4.0,
+    inputPer1M: 4.0, // price from 1 Dec 2026 (was $2.00 / $10.00 until 30 Nov)
     outputPer1M: 20.0,
     cacheReadPer1M: 0.2,
     batchDiscount: 0.5,
@@ -116,13 +116,13 @@ export const MODELS: Model[] = [
     checkedOn: "2026-12-17",
   },
   {
-    id: "google-gemini-2.5-flash-lite",
+    id: "google-gemini-3.5-flash-lite",
     provider: "Google",
-    name: "Gemini 2.5 Flash-Lite",
+    name: "Gemini 3.5 Flash-Lite",
     tier: 1,
-    inputPer1M: 0.1,
-    outputPer1M: 0.4,
-    cacheReadPer1M: 0.01,
+    inputPer1M: 0.3,
+    outputPer1M: 2.5,
+    cacheReadPer1M: 0.03,
     batchDiscount: 0.5,
     source: "https://ai.google.dev/gemini-api/docs/pricing",
     checkedOn: "2026-12-17",
@@ -141,17 +141,17 @@ export const MODELS: Model[] = [
     source: "https://mistral.ai/pricing",
     checkedOn: "2026-12-17",
   },
-  {
-    id: "mistral-magistral-medium",
+   {
+    id: "mistral-small-4",
     provider: "Mistral",
-    name: "Magistral Medium",
+    name: "Mistral Small 4",
     tier: 2,
-    inputPer1M: 2.0,
-    outputPer1M: 5.0,
+    inputPer1M: 0.15,
+    outputPer1M: 0.6,
     cacheReadPer1M: null,
-    batchDiscount: 0.5,
-    source: "https://mistral.ai/pricing",
-    checkedOn: "2026-12-17",
+    batchDiscount: null,
+    source: "https://docs.mistral.ai/models/pricing",
+    checkedOn: "2026-12-20",
   },
   {
     id: "mistral-ministral-3-3b",
@@ -165,34 +165,34 @@ export const MODELS: Model[] = [
     source: "https://mistral.ai/pricing",
     checkedOn: "2026-12-17",
   },
-    // ---------- DeepSeek ----------
-    {
-        id: "deepseek-v4-pro",
-        provider: "DeepSeek",
-        name: "DeepSeek V4 Pro",
-        tier: 3,
-        inputPer1M: 1.32,
-        outputPer1M: 3.96,
-        cacheReadPer1M: 0.044,
-        batchDiscount: null,
-        source: "https://api-docs.deepseek.com",
-        checkedOn: "2026-12-17",
-      },
-      {
-        id: "deepseek-flash",
-        provider: "DeepSeek",
-        name: "DeepSeek Flash",
-        tier: 1,
-        inputPer1M: 0.3,
-        outputPer1M: 1.2,
-        cacheReadPer1M: 0.006,
-        batchDiscount: null,
-        source: "https://api-docs.deepseek.com",
-        checkedOn: "2026-12-17",
-      },
 
- 
-  // ---------- Groq ----------
+  // ---------- DeepSeek (peak-hour prices, no batch discount listed) ----------
+  {
+    id: "deepseek-v4-pro",
+    provider: "DeepSeek",
+    name: "DeepSeek V4 Pro",
+    tier: 3,
+    inputPer1M: 1.32,
+    outputPer1M: 3.96,
+    cacheReadPer1M: 0.044,
+    batchDiscount: null,
+    source: "https://api-docs.deepseek.com/quick_start/pricing",
+    checkedOn: "2026-12-17",
+  },
+  {
+    id: "deepseek-flash",
+    provider: "DeepSeek",
+    name: "DeepSeek Flash",
+    tier: 1,
+    inputPer1M: 0.3,
+    outputPer1M: 1.2,
+    cacheReadPer1M: 0.006,
+    batchDiscount: null,
+    source: "https://api-docs.deepseek.com/quick_start/pricing",
+    checkedOn: "2026-12-17",
+  },
+
+  // ---------- Groq (OpenAI's open-weight GPT-OSS models) ----------
   {
     id: "groq-gpt-oss-120b",
     provider: "Groq",
@@ -217,7 +217,6 @@ export const MODELS: Model[] = [
     source: "https://console.groq.com/docs/model/openai/gpt-oss-20b",
     checkedOn: "2026-12-17",
   },
-
 ];
 
 export const getModel = (id: string, models: Model[] = MODELS): Model => {

@@ -7,6 +7,7 @@ import { MODELS } from "@/data/model";
 import type { Quality, TaskType, WorkloadLine } from "@/lib/engine";
 import { buildReport } from "@/lib/report";
 import { usePersistentState } from "@/lib/usePersistentState";
+import { CsvImport } from "@/components/CsvImport";
 
 const TASKS: { value: TaskType; label: string }[] = [
   { value: "chat", label: "Chat" },
@@ -152,12 +153,13 @@ export default function Home() {
   const applyIntake = (
     newLines: WorkloadLine[],
     newInferred: Record<string, string[]>,
+    source = "description",
   ) => {
     setLines(newLines);
     setInferred(newInferred);
     setCalculated(false); // the user reviews the fields before any cost is shown
     setAiNote(
-      `We filled in ${newLines.length} line(s) from your description. Fields marked "inferred" were estimated, so please check and edit them, then press Calculate.`,
+      `We filled in ${newLines.length} line(s) from your ${source}. Fields marked "inferred" were estimated, so please check and edit them, then press Calculate.`,
     );
   };
 
@@ -192,6 +194,7 @@ export default function Home() {
           Start with plain English (optional)
         </h2>
         <IntakeBox onResult={applyIntake} />
+        <CsvImport onResult={applyIntake} />
       </section>
 
       {aiNote ? (

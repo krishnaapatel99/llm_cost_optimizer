@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { LeverChart } from "@/components/LeverChart";
+import { PriceAlertForm } from "@/components/PriceAlertForm";
+import { SaveReport } from "@/components/SaveReport";
 import type { TaskType } from "@/lib/engine";
 import { money, percent } from "@/lib/format";
 import type { LineReport, Report } from "@/lib/report";
@@ -62,7 +65,6 @@ function MeterlineCallout({ report }: { report: Report }) {
 }
 
 function EfficientCallout({ report }: { report: Report }) {
-  // TODO(lead-capture): wire this form to Supabase in the lead-capture step.
   return (
     <aside
       aria-label="Your setup is already efficient"
@@ -77,29 +79,7 @@ function EfficientCallout({ report }: { report: Report }) {
         more. Either your spend is low or your models already match your needs.
         Prices change often, so we can tell you when they drop for your stack.
       </p>
-      <form
-        className="mt-4 flex flex-col gap-2 sm:flex-row"
-        onSubmit={(e) => e.preventDefault()}
-      >
-        <label htmlFor="price-drop-email" className="sr-only">
-          Email address
-        </label>
-        <input
-          id="price-drop-email"
-          type="email"
-          disabled
-          placeholder="you@company.com"
-          className="w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900 disabled:opacity-60"
-        />
-        <button
-          type="submit"
-          disabled
-          className="rounded-md bg-amber-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
-        >
-          Tell me when prices drop
-        </button>
-      </form>
-      <p className="mt-2 text-xs">Sign-up opens in the next update.</p>
+      <PriceAlertForm />
     </aside>
   );
 }
@@ -200,7 +180,15 @@ function LineCard({ item, index }: { item: LineReport; index: number }) {
   );
 }
 
-export function Results({ report }: { report: Report }) {
+export function Results({
+  report,
+  mode = "owner",
+}: {
+  report: Report;
+  mode?: "owner" | "public";
+}) {
+  const isOwner = mode === "owner";
+
   if (report.lines.length === 0 || report.currentMonthly <= 0) {
     return (
       <section id="results" aria-labelledby="results-heading" className={card}>
@@ -222,23 +210,23 @@ export function Results({ report }: { report: Report }) {
       className="space-y-6"
     >
       <h2 id="results-heading" className="text-2xl font-bold">
-        Your report
+        {isOwner ? "Your report" : "Shared LLM cost report"}
       </h2>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
-          label="You spend now"
+          label={isOwner ? "You spend now" : "Spends now"}
           value={money(report.currentMonthly)}
           sub="per month"
         />
         <StatCard
-          label="You could spend"
+          label={isOwner ? "You could spend" : "Could spend"}
           value={money(report.optimisedMonthly)}
           sub="per month, after optimising"
         />
         <div className="rounded-2xl bg-emerald-700 bg-linear-to-br from-emerald-700 to-teal-800 p-6 text-white shadow-lg">
           <p className="text-sm font-medium text-emerald-100">
-            You could save
+            {isOwner ? "You could save" : "Could save"}
           </p>
           <p className="mt-1 text-4xl font-bold tracking-tight">
             {money(report.annualSavings)}
@@ -250,8 +238,12 @@ export function Results({ report }: { report: Report }) {
         </div>
       </div>
 
-      {report.verdict === "high" ? <MeterlineCallout report={report} /> : null}
-      {report.verdict === "low" ? <EfficientCallout report={report} /> : null}
+      {isOwner && report.verdict === "high" ? (
+        <MeterlineCallout report={report} />
+      ) : null}
+      {isOwner && report.verdict === "low" ? (
+        <EfficientCallout report={report} />
+      ) : null}
 
       <div className={card}>
         <h3 className="text-lg font-semibold">Where the savings come from</h3>
@@ -296,13 +288,23 @@ export function Results({ report }: { report: Report }) {
         </div>
       </details>
 
-      {/* TODO(lead-capture): replace with the email form and share link. */}
-      <section id="save-report" className={card}>
-        <h3 className="text-lg font-semibold">Save this report</h3>
-        <p className="mt-1 text-sm">
-          Email capture and the shareable link arrive in the next update.
-        </p>
-      </section>
+      {isOwner ? (
+        <SaveReport report={report} />
+      ) : (
+        <section className={card}>
+          <h3 className="text-lg font-semibold">Check your own LLM costs</h3>
+          <p className="mt-1 text-sm">
+            This shared report shows models, volumes and savings only. It takes
+            about a minute to run yours.
+          </p>
+          <Link
+            href="/"
+            className="mt-3 inline-block rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+          >
+            Run your own report
+          </Link>
+        </section>
+      )}
     </section>
   );
 }

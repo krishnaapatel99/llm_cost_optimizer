@@ -5,10 +5,17 @@ import type { WorkloadLine } from "@/lib/engine";
 import { MAX_INPUT_CHARS } from "@/lib/limits";
 
 type Props = {
-  onResult: (lines: WorkloadLine[], inferred: Record<string, string[]>) => void;
+  onResult: (
+    lines: WorkloadLine[],
+    inferred: Record<string, string[]>,
+    source?: string,
+  ) => void;
 };
 
-function messageFor(status: number): string {
+function messageFor(status: number, code?: string): string {
+  if (code === "daily_cap") {
+    return "AI intake has reached its daily limit and is switched off until tomorrow (UTC). The form below works as normal.";
+  }
   if (status === 413) {
     return `That description is too long (maximum ${MAX_INPUT_CHARS} characters). Shorten it or fill in the form below.`;
   }
@@ -45,7 +52,7 @@ export function IntakeBox({ onResult }: Props) {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data || !Array.isArray(data.lines)) {
-        setMessage(messageFor(res.status));
+        setMessage(messageFor(res.status, data?.error));
         return;
       }
       onResult(data.lines as WorkloadLine[], data.inferred ?? {});

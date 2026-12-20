@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createDailyCap, createRateLimiter } from "./rateLimit";
+import { createDailyCap, createRateLimiter, windowStart } from "./rateLimit";
 
 describe("rate limiting", () => {
   it("blocks an IP after the maximum inside the window", () => {
@@ -29,5 +29,19 @@ describe("rate limiting", () => {
     expect(cap.take(day1)).toBe(true);
     expect(cap.take(day1)).toBe(false);
     expect(cap.take(new Date("2026-12-19T10:00:00Z"))).toBe(true);
+  });
+
+  it("correctly calculates the window start", () => {
+    expect(windowStart(0, 1000)).toBe(0);
+    expect(windowStart(1000, 1000)).toBe(1000);
+    expect(windowStart(1500, 1000)).toBe(1000);
+    expect(windowStart(2000, 1000)).toBe(2000);
+  });
+});
+
+describe("windowStart", () => {
+  it("rounds down to the start of the fixed window", () => {
+    expect(windowStart(125_000, 60_000)).toBe(120_000);
+    expect(windowStart(120_000, 60_000)).toBe(120_000);
   });
 });
