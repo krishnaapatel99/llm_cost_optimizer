@@ -285,6 +285,12 @@ export function Results({
             assumed flat 20% off list price. Prices were last checked on{" "}
             {report.pricesCheckedOn}.
           </p>
+          <p>
+            Not counted here: response caching (reusing a stored answer for a
+            repeated question), output-token limits (capping how long answers
+            can be) and limits on how many retrieved document chunks you send.
+            Teams we spoke to use these, and they can lower your bill further.
+          </p>
         </div>
       </details>
 

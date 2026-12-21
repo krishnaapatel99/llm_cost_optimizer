@@ -32,3 +32,28 @@
 **Stuck on:** [Add any issues you faced today, if applicable.]
 
 **Tomorrow:** Implement database persistence and result sharing, add email functionality, complete the remaining security and protection requirements, and conduct the second and third customer interviews. Update the BUILD_LOG and test the complete application end to end.
+give me for day 5 nd 6
+
+## Day 5 — 2026-12-20
+
+**Hours worked:** 4
+
+**Shipped today:** Worked on the Supabase integration and backend configuration. Set up the required environment variables for Supabase and reviewed the database configuration for persistence and rate limiting. Debugged an API connection issue caused by an incorrectly configured Supabase URL. The issue was related to including `/rest/v1/` in the base URL. Corrected the URL and verified that the connection worked. Continued working on the shareable report and email-related configuration.
+
+**Learned:** Learned how Supabase environment variables and API credentials are used by the backend. Also understood why the base project URL must be used instead of the REST endpoint URL when configuring the Supabase client. Learned more about protecting secrets and keeping service-role credentials on the server.
+
+**Stuck on:** Debugging the Supabase connection because the API returned an invalid-path error. Also had to locate the correct project API credentials and understand the configuration required for the remaining integrations.
+
+**Tomorrow:** Finish the remaining integrations, verify report sharing and email functionality, run the complete test suite, check the deployed application and finish the required documentation.
+
+## Day 6 — 2026-12-21
+
+**Hours worked:** 8
+
+**Shipped today:** Reviewed and improved the project documentation, including CUSTOMER.md, UNIT_ECONOMICS.md, GTM.md, METRICS.md and PROMPTS.md. Updated the customer conversation notes using the two completed interviews and documented the differences between their LLM usage and the intended target market. Revised the unit economics with base and downside conversion scenarios while keeping unverified business figures clearly labelled as assumptions. Updated the go-to-market plan and metrics to reflect the customer findings. Tested the plain-English intake with numbers-only, Hindi and vague workload descriptions. The numbers-only input successfully populated one workload, while the Hindi and vague inputs triggered the manual form fallback.
+
+**Learned:** Learned that customer feedback does not always mean a new feature needs to be built. Both conversations highlighted problems beyond cost reduction, including seasonal traffic spikes, hardware limitations, answer accuracy and low chatbot adoption. Also understood the importance of separating actual customer findings from assumptions in business documentation. Testing the intake showed that numeric information could be extracted successfully, but some descriptions still required the manual form fallback.
+
+**Stuck on:** Making sure the documentation accurately reflected the actual implementation and customer feedback. Some business figures were assumptions rather than verified data, so I had to distinguish them from actual findings and avoid claiming that planned features or tracking were already implemented.
+
+**Tomorrow:** Final submission and no further development planned.

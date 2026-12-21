@@ -253,7 +253,7 @@ export default function Home() {
 
               <NumberField
                 id={`${line.id}-requests`}
-                label="Requests per month"
+                label="Requests per month (if your traffic is seasonal, use your busiest month's traffic)"
                 value={line.requestsPerMonth}
                 onChange={(n) => update(line.id, { requestsPerMonth: n })}
                 inferred={isInferred(line.id, "requestsPerMonth")}

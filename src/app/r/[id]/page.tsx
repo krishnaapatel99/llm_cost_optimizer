@@ -5,6 +5,8 @@ import { money } from "@/lib/format";
 import { buildReport } from "@/lib/report";
 import { getReport } from "@/server/report";
 
+export const instant = false;
+
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

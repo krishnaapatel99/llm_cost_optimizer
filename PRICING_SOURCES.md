@@ -1,6 +1,6 @@
 # Pricing Sources
 
-All prices are USD per 1M tokens, standard processing, short context. Every price below is also in `src/data/models.ts`.
+All prices are USD per 1M tokens, standard processing, short context. Every price below is also in `src/data/model.ts`.
 
 ## OpenAI
 - GPT-6.3 Astra: input $8.00 / output $40.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
@@ -22,20 +22,18 @@ All prices are USD per 1M tokens, standard processing, short context. Every pric
 ## Google (Gemini API, paid tier, standard processing)
 - Gemini 4 Carbon: input $4.00 / output $20.00 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
 - Gemini 4 Hydrogen: input $1.50 / output $7.50 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
-- Gemini 2.5 Flash-Lite: input $0.10 / output $0.40 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
-- Context caching: Carbon $0.20 and Hydrogen $0.075 per 1M tokens (implicit caching); Gemini 2.5 Flash-Lite $0.01 per 1M tokens (one shared price for read and write) — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
-- Context caching storage: Gemini 2.5 Flash-Lite $1.00 per 1M tokens per hour (not included in the engine's savings) — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
-- Batch API: 50% off input and output for all three models (Carbon $2.00 / $10.00, Hydrogen $0.75 / $3.75, Flash-Lite $0.05 / $0.20 per 1M tokens) — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
-- Note: Carbon and Hydrogen use implicit caching only; Flash-Lite has a separate context-caching price plus a storage charge. The engine treats them all as a single cache-read price.
-- Note: Gemini 2.5 Flash-Lite is an older generation than the Gemini 4 models, but it is listed as available and is the cheapest current Gemini model.
+- Gemini 3.5 Flash-Lite: input $0.30 / output $2.50 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Context caching: Carbon $0.20 and Hydrogen $0.075 per 1M tokens (implicit caching); Gemini 3.5 Flash-Lite $0.03 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Batch API: 50% off input and output for all three models (Carbon $2.00 / $10.00, Hydrogen $0.75 / $3.75, Flash-Lite $0.15 / $1.25 per 1M tokens) — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Note: Carbon and Hydrogen use implicit caching only; Flash-Lite has a separate context-caching price. The engine represents these as a single cache-read price.
 
 ## Mistral (API, standard processing, global inference pricing)
 - Mistral Large 4: input $0.70 / output $2.10 per 1M tokens — https://mistral.ai/pricing — checked 2026-12-17
-- Magistral Medium: input $2.00 / output $5.00 per 1M tokens — https://mistral.ai/pricing — checked 2026-12-17
+- Mistral Small 4: input $0.15 / output $0.60 per 1M tokens — https://mistral.ai/pricing — checked 2026-12-20
 - Ministral 3 (3B): input $0.10 / output $0.10 per 1M tokens — https://mistral.ai/pricing — checked 2026-12-17
-- Prompt caching (cached input read): Mistral Large 4 $0.07 per 1M tokens; no cached input price is listed for Magistral Medium or Ministral 3 (3B), so the engine assumes no caching savings for them — https://mistral.ai/pricing — checked 2026-12-17
-- Batch API: 50% off input and output for all three models (Large 4 $0.35 / $1.05, Magistral Medium $1.00 / $2.50, Ministral 3 (3B) $0.05 / $0.05 per 1M tokens) — https://mistral.ai/pricing — checked 2026-12-17
-- Note: Mistral Large 4 is described by Mistral as its flagship and most capable model, so it is the flagship here. Magistral Medium is a reasoning-specialised model that costs more than Large 4, so tiers reflect capability category, not price order.
+- Prompt caching (cached input read): Mistral Large 4 $0.07 per 1M tokens. No cached input price is configured for Mistral Small 4 or Ministral 3 (3B), so the engine assumes no caching savings for them.
+- Batch API: no batch discount is configured for Mistral Small 4. Large 4 and Ministral 3 (3B) use the 50% batch discount recorded in the model data.
+- Note: Mistral Large 4 is described by Mistral as its flagship and most capable model, so it is the flagship here. Mistral Small 4 is used as the mid-tier model.
 - Note: Ministral 3 (3B) is the current model; the older, separately named Ministral 3B is deprecated and is not used.
 
 ## DeepSeek (API, peak-hour prices, cache-miss input)

@@ -19,13 +19,21 @@ export async function allowRequest(
 ): Promise<boolean> {
   try {
     const start = new Date(windowStart(Date.now(), windowSec * 1000));
+
     const { data, error } = await supabase().rpc("hit_rate_limit", {
       p_key: ipKey(request, bucket),
       p_window_start: start.toISOString(),
       p_max: max,
     });
-    return !error && data === true;
-  } catch {
+
+    if (error) {
+      console.error("Rate limit error:", error);
+      return false;
+    }
+
+    return data === true;
+  } catch (error) {
+    console.error("Rate limit exception:", error);
     return false;
   }
 }
