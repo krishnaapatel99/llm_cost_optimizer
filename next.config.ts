@@ -4,9 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    optimizePackageImports: ["lucide-react", "recharts"],
   },
   cacheComponents: true,
   partialPrefetching: true,
+  compress: true,
   turbopack: {
     rules: {
       "*.css": {

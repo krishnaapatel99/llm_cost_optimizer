@@ -1,4 +1,6 @@
-export function SpendChart() {
+import { memo } from "react";
+
+export const SpendChart = memo(function SpendChart() {
   return (
     <div
       aria-hidden="true"
@@ -45,4 +47,4 @@ export function SpendChart() {
       </div>
     </div>
   );
-}
+});

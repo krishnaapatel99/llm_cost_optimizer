@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import { money } from "@/lib/format";
 import type { LeverTotals } from "@/lib/report";
+import { memo } from "react";
 
 const LEVERS: { key: keyof LeverTotals; label: string; color: string }[] = [
   { key: "downgrade", label: "Model downgrade", color: "#34d399" },
@@ -21,7 +22,7 @@ const LEVERS: { key: keyof LeverTotals; label: string; color: string }[] = [
   { key: "committed", label: "Meterline 20%", color: "#c084fc" },
 ];
 
-export function LeverChart({ levers }: { levers: LeverTotals }) {
+export const LeverChart = memo(function LeverChart({ levers }: { levers: LeverTotals }) {
   const data = LEVERS.map((l) => ({
     name: l.label,
     value: Math.round(levers[l.key] * 100) / 100,
@@ -78,4 +79,4 @@ export function LeverChart({ levers }: { levers: LeverTotals }) {
       </ResponsiveContainer>
     </div>
   );
-}
+});
