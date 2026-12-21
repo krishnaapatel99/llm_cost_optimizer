@@ -14,11 +14,11 @@ import { money } from "@/lib/format";
 import type { LeverTotals } from "@/lib/report";
 
 const LEVERS: { key: keyof LeverTotals; label: string; color: string }[] = [
-  { key: "downgrade", label: "Model downgrade", color: "#047857" },
-  { key: "routing", label: "Routing", color: "#0f766e" },
-  { key: "caching", label: "Prompt caching", color: "#0369a1" },
-  { key: "batch", label: "Batch pricing", color: "#4338ca" },
-  { key: "committed", label: "Meterline 20%", color: "#7e22ce" },
+  { key: "downgrade", label: "Model downgrade", color: "#34d399" },
+  { key: "routing", label: "Routing", color: "#2dd4bf" },
+  { key: "caching", label: "Prompt caching", color: "#38bdf8" },
+  { key: "batch", label: "Batch pricing", color: "#818cf8" },
+  { key: "committed", label: "Meterline 20%", color: "#c084fc" },
 ];
 
 export function LeverChart({ levers }: { levers: LeverTotals }) {
@@ -33,7 +33,7 @@ export function LeverChart({ levers }: { levers: LeverTotals }) {
     <div
       role="img"
       aria-label={`Monthly savings by lever: ${summary}`}
-      className="h-72 w-full text-neutral-700 dark:text-neutral-300"
+      className="h-72 w-full"
     >
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <BarChart
@@ -41,21 +41,33 @@ export function LeverChart({ levers }: { levers: LeverTotals }) {
           layout="vertical"
           margin={{ left: 8, right: 24, top: 8, bottom: 8 }}
         >
-          <CartesianGrid strokeDasharray="3 3" horizontal={false} opacity={0.3} />
+          <CartesianGrid stroke="rgba(255,255,255,0.06)" horizontal={false} />
           <XAxis
             type="number"
             tickFormatter={(v) => money(Number(v))}
-            tick={{ fill: "currentColor", fontSize: 12 }}
+            tick={{ fill: "#9aa39d", fontSize: 12 }}
+            axisLine={false}
+            tickLine={false}
           />
           <YAxis
             type="category"
             dataKey="name"
-            width={120}
-            tick={{ fill: "currentColor", fontSize: 12 }}
+            width={128}
+            tick={{ fill: "#c5cdc8", fontSize: 12 }}
+            axisLine={false}
+            tickLine={false}
           />
           <Tooltip
             formatter={(v) => money(Number(v))}
-            cursor={{ fillOpacity: 0.1 }}
+            cursor={{ fill: "rgba(255,255,255,0.04)" }}
+            contentStyle={{
+              background: "#161a18",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: 12,
+              color: "#e8eeea",
+              fontSize: 12,
+            }}
+            itemStyle={{ color: "#e8eeea" }}
           />
           <Bar dataKey="value" radius={[0, 6, 6, 0]} isAnimationActive={false}>
             {data.map((d) => (

@@ -1,16 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { Bell } from "lucide-react";
+import { controlClass, primaryBtn } from "@/components/styles";
 
 export function PriceAlertForm() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [ok, setOk] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
     setMessage(null);
+    setOk(false);
     const website = String(new FormData(e.currentTarget).get("website") ?? "");
     try {
       const res = await fetch("/api/leads", {
@@ -18,14 +22,17 @@ export function PriceAlertForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind: "price_alert", email, website }),
       });
+      const success = res.ok;
+      setOk(success);
       setMessage(
-        res.ok
+        success
           ? "Done. We will email you when prices drop for your stack."
           : res.status === 429
             ? "Too many sign-ups from your connection. Try again later."
             : "That did not work. Check the address and try again.",
       );
     } catch {
+      setOk(false);
       setMessage("We could not reach the server. Try again in a moment.");
     } finally {
       setBusy(false);
@@ -45,7 +52,7 @@ export function PriceAlertForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@company.com"
-          className="w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900"
+          className={controlClass}
         />
         <input
           name="website"
@@ -54,17 +61,24 @@ export function PriceAlertForm() {
           aria-hidden="true"
           style={{ position: "absolute", left: "-9999px" }}
         />
-        <button
-          type="submit"
-          disabled={busy}
-          className="rounded-md bg-amber-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
-        >
-          Tell me when prices drop
+        <button type="submit" disabled={busy} className={primaryBtn}>
+          <Bell className="h-4 w-4" aria-hidden="true" />
+          {busy ? "Saving..." : "Tell me when prices drop"}
         </button>
       </div>
-      <p role="status" aria-live="polite" className="mt-2 text-sm">
-        {message}
-      </p>
+      {message ? (
+        <p
+          role="status"
+          aria-live="polite"
+          className={`mt-3 rounded-lg border px-3 py-2 text-sm ${
+            ok
+              ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-50"
+              : "border-red-400/30 bg-red-400/10 text-red-100"
+          }`}
+        >
+          {message}
+        </p>
+      ) : null}
     </form>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Check, Copy, Link2, Mail, Shield } from "lucide-react";
 import { money } from "@/lib/format";
 import type { Report } from "@/lib/report";
+import { cardClass, controlClass, ghostBtn, primaryBtn } from "@/components/styles";
 
 const BANDS = [
   { value: "lt_100", label: "Under $100" },
@@ -13,15 +15,10 @@ const BANDS = [
   { value: "unknown", label: "Not sure" },
 ];
 
-const FIELD =
-  "w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100";
-
 export function SaveReport({ report }: { report: Report }) {
   const lines = report.lines.map((l) => l.line);
   const signature = JSON.stringify(lines);
 
-  // A saved link belongs to the numbers it was saved with. If the user edits
-  // the form afterwards, the old link no longer matches, so we drop it.
   const [saved, setSaved] = useState<{ id: string; signature: string } | null>(null);
   const reportId = saved && saved.signature === signature ? saved.id : null;
 
@@ -131,52 +128,52 @@ export function SaveReport({ report }: { report: Report }) {
     )}&url=${encodeURIComponent(link)}`;
 
   return (
-    <section
-      id="save-report"
-      aria-labelledby="save-heading"
-      className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900"
-    >
-      <h3 id="save-heading" className="text-lg font-semibold">
-        Save or share this report
-      </h3>
+    <section id="save-report" aria-labelledby="save-heading" className={`${cardClass} space-y-6 p-6`}>
+      <div>
+        <p className="text-[11px] font-medium tracking-[0.16em] text-emerald-300/90">
+          LAST STEP
+        </p>
+        <h3 id="save-heading" className="mt-1 text-lg font-semibold text-[#f4f7f5]">
+          Save or share this report
+        </h3>
+        <p className="mt-1 text-sm text-[#9aa39d]">
+          Keep the numbers, or send them to someone who owns the LLM budget.
+        </p>
+      </div>
 
-      <div className="space-y-2">
+      <div className="rounded-xl border border-white/10 bg-[#0e1211] p-4">
+        <div className="mb-3 flex items-center gap-2 text-sm font-medium text-[#f4f7f5]">
+          <Link2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+          Shareable link
+        </div>
         {link ? (
           <>
-            <label htmlFor="share-link" className="block text-sm font-medium">
+            <label htmlFor="share-link" className="sr-only">
               Public link
             </label>
             <div className="flex flex-col gap-2 sm:flex-row">
-              <input id="share-link" readOnly value={link} className={FIELD} />
-              <button
-                type="button"
-                onClick={copy}
-                className="rounded-md border border-neutral-400 px-4 py-2 text-sm font-medium"
-              >
+              <input id="share-link" readOnly value={link} className={controlClass} />
+              <button type="button" onClick={copy} className={ghostBtn}>
+                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? "Copied" : "Copy link"}
               </button>
               <a
                 href={tweet ?? "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-md bg-neutral-900 px-4 py-2 text-center text-sm font-semibold text-white dark:bg-white dark:text-neutral-900"
+                className={ghostBtn}
               >
                 Share on X
               </a>
             </div>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400">
-              Anyone with the link sees your models, volumes and savings. Your
-              email and company are never shown.
+            <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-[#8d9891]">
+              <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              Anyone with the link sees your models, volumes and savings. Your email and company are never shown.
             </p>
           </>
         ) : (
-          <button
-            type="button"
-            onClick={createLink}
-            disabled={busy}
-            className="rounded-md border border-neutral-400 px-4 py-2 text-sm font-medium disabled:opacity-60"
-          >
-            Create a shareable link
+          <button type="button" onClick={createLink} disabled={busy} className={ghostBtn}>
+            {busy ? "Creating link..." : "Create a shareable link"}
           </button>
         )}
       </div>
@@ -184,19 +181,23 @@ export function SaveReport({ report }: { report: Report }) {
       {done ? (
         <p
           role="status"
-          className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-950"
+          className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-50"
         >
           {done.emailSent
             ? "Saved. We emailed you the link to this report."
             : "Saved. We could not send the email right now, so use the public link above to come back to this report."}
         </p>
       ) : (
-        <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
-          <p className="text-sm sm:col-span-2">
+        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+          <div className="flex items-center gap-2 text-sm font-medium text-[#f4f7f5] sm:col-span-2">
+            <Mail className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+            Email me this report
+          </div>
+          <p className="text-sm text-[#9aa39d] sm:col-span-2">
             Want it in your inbox? Enter your email. Only the email is required.
           </p>
           <div className="sm:col-span-2">
-            <label htmlFor="lead-email" className="mb-1 block text-sm font-medium">
+            <label htmlFor="lead-email" className="mb-1.5 block text-sm font-medium text-[#e8eeea]">
               Email
             </label>
             <input
@@ -205,11 +206,12 @@ export function SaveReport({ report }: { report: Report }) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className={FIELD}
+              className={controlClass}
+              placeholder="you@company.com"
             />
           </div>
           <div>
-            <label htmlFor="lead-company" className="mb-1 block text-sm font-medium">
+            <label htmlFor="lead-company" className="mb-1.5 block text-sm font-medium text-[#e8eeea]">
               Company (optional)
             </label>
             <input
@@ -217,11 +219,11 @@ export function SaveReport({ report }: { report: Report }) {
               maxLength={120}
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              className={FIELD}
+              className={controlClass}
             />
           </div>
           <div>
-            <label htmlFor="lead-role" className="mb-1 block text-sm font-medium">
+            <label htmlFor="lead-role" className="mb-1.5 block text-sm font-medium text-[#e8eeea]">
               Role (optional)
             </label>
             <input
@@ -229,18 +231,18 @@ export function SaveReport({ report }: { report: Report }) {
               maxLength={80}
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className={FIELD}
+              className={controlClass}
             />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="lead-band" className="mb-1 block text-sm font-medium">
+            <label htmlFor="lead-band" className="mb-1.5 block text-sm font-medium text-[#e8eeea]">
               Monthly LLM spend (optional)
             </label>
             <select
               id="lead-band"
               value={band}
               onChange={(e) => setBand(e.target.value)}
-              className={FIELD}
+              className={controlClass}
             >
               <option value="">Prefer not to say</option>
               {BANDS.map((b) => (
@@ -257,9 +259,9 @@ export function SaveReport({ report }: { report: Report }) {
                 type="checkbox"
                 checked={wantsCall}
                 onChange={(e) => setWantsCall(e.target.checked)}
-                className="mt-1"
+                className="mt-1 h-4 w-4 accent-emerald-400"
               />
-              <label htmlFor="lead-call" className="text-sm">
+              <label htmlFor="lead-call" className="text-sm text-[#e8eeea]">
                 I would like a call with Meterline about capturing this saving.
               </label>
             </div>
@@ -272,24 +274,27 @@ export function SaveReport({ report }: { report: Report }) {
             style={{ position: "absolute", left: "-9999px" }}
           />
           <div className="sm:col-span-2">
-            <button
-              type="submit"
-              disabled={busy}
-              className="rounded-md bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
-            >
+            <button type="submit" disabled={busy} className={primaryBtn}>
               {busy ? "Saving..." : "Email me this report"}
             </button>
-            <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
-              We store your email, and your workload if you save it. We do not
-              store the text you type in the plain-English box.
+            <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-[#8d9891]">
+              <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              We store your email, and your workload if you save it. We do not store the text you type in the plain-English box.
             </p>
           </div>
         </form>
       )}
 
-      <p role="alert" className="text-sm text-red-700 dark:text-red-400">
-        {error}
-      </p>
+      {error ? (
+        <p
+          role="alert"
+          className="rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2 text-sm text-red-100"
+        >
+          {error}
+        </p>
+      ) : (
+        <p role="alert" className="sr-only" />
+      )}
     </section>
   );
 }

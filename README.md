@@ -2,7 +2,7 @@
 
 A free web app that shows teams how much they overpay for LLM APIs. You describe your workload in plain English or in a form, and you get a deterministic cost breakdown, cheaper models that still meet your quality bar, the pricing levers you are missing, and a shareable report. It is for engineers and founders running LLM features in production, and it is a lead-generation asset for Meterline (the fictional company in the assignment).
 
-- Live: [YOUR VERCEL URL]
+- Live: https://llm-cost-optimizer-2ebq.vercel.app/
 - Demo video: [Watch the demo](YOUR_GOOGLE_DRIVE_LINK)
 - GitHub: https://github.com/krishnaapatel99/llm_cost_optimizer
 

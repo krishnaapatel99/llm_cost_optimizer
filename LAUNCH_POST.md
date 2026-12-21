@@ -1,6 +1,6 @@
 # Launch thread (X)
 
-**1/** Most teams pick one LLM at launch and never look again. Every request, even simple ticket tagging, goes to a frontier model. I built a free tool that shows what that costs: {VERCEL LIVE URL}
+**1/** Most teams pick one LLM at launch and never look again. Every request, even simple ticket tagging, goes to a frontier model. I built a free tool that shows what that costs: https://llm-cost-optimizer-2ebq.vercel.app/
 
 **2/** You describe your workload in plain English (or fill a form). An AI turns it into fields, you check them, and then plain code, not AI, does the maths.
 

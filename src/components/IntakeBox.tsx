@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Sparkles } from "lucide-react";
 import type { WorkloadLine } from "@/lib/engine";
 import { MAX_INPUT_CHARS } from "@/lib/limits";
+import { fieldClass, mutedText, primaryBtn } from "@/components/styles";
 
 type Props = {
   onResult: (
@@ -68,9 +70,12 @@ export function IntakeBox({ onResult }: Props) {
 
   return (
     <div>
-      <label htmlFor="intake-text" className="mb-1 block text-sm font-medium">
+      <label htmlFor="intake-text" className="mb-1 block text-sm font-medium text-[#e8eeea]">
         Describe your workload in your own words
       </label>
+      <p className={`mb-3 ${mutedText}`}>
+        Mention models, monthly volume, and any jobs that can wait. You review every field before a cost is shown.
+      </p>
       <textarea
         id="intake-text"
         value={text}
@@ -78,25 +83,41 @@ export function IntakeBox({ onResult }: Props) {
         maxLength={MAX_INPUT_CHARS}
         rows={4}
         placeholder="We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."
-        className="w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100"
+        className={`${fieldClass} min-h-28 resize-y py-2.5`}
       />
-      <div className="mt-2 flex flex-wrap items-center gap-3">
+      {busy ? (
+        <div className="mt-3 space-y-2" aria-hidden="true">
+          <div className="h-3 w-2/3 animate-pulse rounded bg-white/10" />
+          <div className="h-3 w-1/2 animate-pulse rounded bg-white/10" />
+          <div className="h-10 animate-pulse rounded-lg bg-white/5" />
+        </div>
+      ) : null}
+      <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={submit}
           disabled={busy}
-          className="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+          aria-busy={busy}
+          className={primaryBtn}
         >
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
           {busy ? "Reading..." : "Fill the form for me"}
         </button>
-        <span className="text-xs text-neutral-600 dark:text-neutral-400">
-          {text.length}/{MAX_INPUT_CHARS} characters. Do not paste secrets or
-          customer data.
+        <span className="text-xs text-[#8d9891]">
+          {text.length}/{MAX_INPUT_CHARS} characters. Do not paste secrets or customer data.
         </span>
       </div>
-      <p role="status" aria-live="polite" className="mt-2 text-sm">
-        {message}
-      </p>
+      {message ? (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mt-3 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-sm text-amber-100"
+        >
+          {message}
+        </p>
+      ) : (
+        <p role="status" aria-live="polite" className="sr-only" />
+      )}
     </div>
   );
 }
